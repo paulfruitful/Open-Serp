@@ -47,5 +47,7 @@ Write-Host "`n[+] Build completed successfully!" -ForegroundColor Green
 Write-Host "[+] Your standalone executable is located at: .\dist\MailLeadGen.exe" -ForegroundColor Green
 Write-Host "[+] You can copy MailLeadGen.exe to any Windows computer and run it without installing Python." -ForegroundColor Cyan
 
-Write-Host "`nPress any key to exit..."
-$Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown") | Out-Null
+if (-not $env:CI) {
+    Write-Host "`nPress any key to exit..."
+    $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown") | Out-Null
+}
